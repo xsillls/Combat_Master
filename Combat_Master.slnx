@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Combat_Master.vcxproj" />
+  <Project Path="Combat_Master.vcxproj" Id="a7a86876-1792-4916-9a2d-423dd8941e78" />
 </Solution>

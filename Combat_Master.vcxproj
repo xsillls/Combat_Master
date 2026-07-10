@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -143,6 +143,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Hook\Base.cpp" />
+    <ClCompile Include="Hook\Hook_Mem.cpp" />
     <ClCompile Include="Hook_d3dx11\Hook_d3dx11.cpp" />
     <ClCompile Include="Hook_d3dx11\imgui\imgui.cpp" />
     <ClCompile Include="Hook_d3dx11\imgui\imgui_demo.cpp" />
@@ -157,8 +159,12 @@
     <ClCompile Include="Hook_d3dx11\kiero\minhook\src\hook.c" />
     <ClCompile Include="Hook_d3dx11\kiero\minhook\src\trampoline.c" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Peint_Imgui\Pent.cpp" />
+    <ClCompile Include="World to screen\World_To_Screen.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Hook\Function.h" />
+    <ClInclude Include="Hook\Hook_Mem.h" />
     <ClInclude Include="Hook_d3dx11\Hook_d3dx11.h" />
     <ClInclude Include="Hook_d3dx11\imgui\imconfig.h" />
     <ClInclude Include="Hook_d3dx11\imgui\imgui.h" />
@@ -178,6 +184,8 @@
     <ClInclude Include="Hook_d3dx11\kiero\minhook\src\hde\table32.h" />
     <ClInclude Include="Hook_d3dx11\kiero\minhook\src\hde\table64.h" />
     <ClInclude Include="Hook_d3dx11\kiero\minhook\src\trampoline.h" />
+    <ClInclude Include="Peint_Imgui\Peint.h" />
+    <ClInclude Include="World to screen\World_To_Screen.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

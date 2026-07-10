@@ -2,6 +2,9 @@
 
 #include <thread>
 #include <string>
+#include "../Hook/Hook_Mem.h"
+#include "../Peint_Imgui/Peint.h"
+#include "../World to screen/World_To_Screen.h"
 
 
 extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
@@ -28,9 +31,11 @@ LRESULT __stdcall WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	if (menuOpen)
 	{
-		return ImGui_ImplWin32_WndProcHandler(hWnd, msg, wParam, lParam);
-	}
 
+		//return ImGui_ImplWin32_WndProcHandler(hWnd, msg, wParam, lParam);
+
+	}
+	ImGui_ImplWin32_WndProcHandler(hWnd, msg, wParam, lParam);
 	return CallWindowProc(oWndProc, hWnd, msg, wParam, lParam);
 }
 
@@ -67,6 +72,7 @@ HRESULT __stdcall hkPresent(IDXGISwapChain* pSwapChain, UINT SyncInterval, UINT 
 	ImGui_ImplWin32_NewFrame();
 	ImGui::NewFrame();
 
+	DrawLineToEnemy(Screen_X, Screen_Y);
 	
 
 	if (GetAsyncKeyState(VK_INSERT) & 1)
@@ -103,6 +109,7 @@ HRESULT __stdcall hkPresent(IDXGISwapChain* pSwapChain, UINT SyncInterval, UINT 
 DWORD WINAPI MainThread(LPVOID lpReserved)
 {
 	bool init_hook = false;
+	Function_Hook();
 
 	do
 	{
